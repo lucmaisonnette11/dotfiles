@@ -6,7 +6,7 @@ Ma config de shell, la même sur toutes mes machines : un `git clone`, un script
 
 | Fichier | Rôle |
 |---|---|
-| `bash/luc.bash` | prompt, historique horodaté, couleurs `ls`/`grep`/`ip`/`diff`/`man`, `dps` et `dimg` (docker ps / images colorés), `dc`, ligne d'état à la connexion |
+| `bash/luc.bash` | prompt, historique horodaté, couleurs `ls`/`grep`/`ip`/`diff`/`man`, `dps`, `dimg`, `dcc` (docker ps / images / compose config colorés), `bat`, `dc`, ligne d'état à la connexion |
 | `nano/nanorc` | numéros de ligne, Tab en espaces (YAML), indentation automatique |
 | `windows/profile.ps1` | le même prompt pour PowerShell, saisie colorée |
 | `install.sh`, `windows/install.ps1` | branchent le tout sans rien écraser |

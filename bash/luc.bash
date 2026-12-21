@@ -19,6 +19,19 @@ alias diff='diff --color=auto'
 alias less='less -R'
 alias dc='docker compose'
 
+# bat : cat avec coloration syntaxique (Debian l'installe sous le nom batcat)
+_bat=$(command -v bat || command -v batcat)
+if [[ -n $_bat && $_bat == */batcat ]]; then alias bat='batcat'; fi
+
+# docker compose config colore en YAML
+dcc() {
+    if [[ -n $_bat && -t 1 ]]; then
+        docker compose config "$@" | "$_bat" -l yaml --style=plain
+    else
+        docker compose config "$@"
+    fi
+}
+
 # man en couleur : gras -> violet, souligne -> cyan
 export MANPAGER='less -R --use-color -Dd+m -Du+c'
 export MANROFFOPT='-P -c'
