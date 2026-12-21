@@ -21,9 +21,23 @@ alias ll='ls -lh'
 alias la='ls -lAh'
 alias grep='grep --color=auto'
 
-# Docker. `type dps` montre ce que l'alias lance vraiment.
-alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
+# Docker. `type dps` / `type dc` montrent ce qu'ils lancent vraiment.
 alias dc='docker compose'
+
+# dps : docker ps en tableau lisible, colore selon l'etat.
+#   en-tete violet | en marche vert | souci (unhealthy, pause, redemarre) jaune
+#   arrete rouge   | cree mais jamais lance gris
+# Fonction et pas alias : les options passent derriere (dps -a).
+# L'ordre des tests compte : "Up 2 min (unhealthy)" doit sortir jaune, pas vert.
+dps() {
+    docker ps "$@" --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}' | awk '
+        NR == 1                                   { print "\033[1;95m" $0 "\033[0m"; next }
+        /\(unhealthy\)|\(Paused\)|  Restarting /  { print "\033[33m"   $0 "\033[0m"; next }
+        /  Up /                                   { print "\033[32m"   $0 "\033[0m"; next }
+        /  Exited |  Dead( |$)/                   { print "\033[31m"   $0 "\033[0m"; next }
+        /  Created( |$)/                          { print "\033[90m"   $0 "\033[0m"; next }
+                                                  { print }'
+}
 
 
 # Prompt
