@@ -21,7 +21,7 @@ alias dc='docker compose'
 alias cls='clear'
 
 # bat : cat avec coloration syntaxique (Debian l'installe sous le nom batcat)
-_bat=$(command -v bat || command -v batcat)
+_bat=$(type -P bat || type -P batcat)
 if [[ -n $_bat && $_bat == */batcat ]]; then alias bat='batcat'; fi
 
 # docker compose config colore en YAML

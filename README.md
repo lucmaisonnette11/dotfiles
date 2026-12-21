@@ -31,12 +31,13 @@ caterham  |  debian 13  |  up 5 days, 3 hours  |  charge 0.04  |  docker 1/1 en 
 
 ## Installer
 
-Linux, pour l'utilisateur courant (à refaire pour chaque utilisateur, ex. root et user0) :
+Linux, pour l'utilisateur courant (à refaire pour chaque utilisateur, ex. root et user0), en une ligne qui installe ou met à jour :
 
 ```
-git clone https://github.com/lucmaisonnette11/dotfiles.git ~/dotfiles
-bash ~/dotfiles/install.sh
+curl -fsSL https://raw.githubusercontent.com/lucmaisonnette11/dotfiles/main/bootstrap.sh | bash && source ~/.bashrc
 ```
+
+Depuis le PC : `Ctrl+Shift+I` dans Windows Terminal tape cette ligne dans la session SSH ; `dotvm` dans PowerShell la copie dans le presse-papiers.
 
 Windows :
 
