@@ -14,10 +14,19 @@ alias ls='ls --color=auto'
 alias ll='ls -lh'
 alias la='ls -lAh'
 alias grep='grep --color=auto'
+alias ip='ip -color=auto'
+alias diff='diff --color=auto'
+alias less='less -R'
 alias dc='docker compose'
 
+# man en couleur : gras -> violet, souligne -> cyan
+export MANPAGER='less -R --use-color -Dd+m -Du+c'
+export MANROFFOPT='-P -c'
+
 # docker ps colore selon l'etat (fonction pour accepter dps -a)
+# sortie vers un pipe ou un fichier : texte brut, comme ls --color=auto
 dps() {
+    [[ -t 1 ]] || { docker ps "$@"; return; }
     docker ps "$@" --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}' | awk '
         NR == 1                                   { print "\033[1;95m" $0 "\033[0m"; next }
         /\(unhealthy\)|\(Paused\)|  Restarting /  { print "\033[33m"   $0 "\033[0m"; next }
@@ -25,6 +34,15 @@ dps() {
         /  Exited |  Dead( |$)/                   { print "\033[31m"   $0 "\033[0m"; next }
         /  Created( |$)/                          { print "\033[90m"   $0 "\033[0m"; next }
                                                   { print }'
+}
+
+# docker images : en-tete violet, images sans tag (<none>) en gris
+dimg() {
+    [[ -t 1 ]] || { docker images "$@"; return; }
+    docker images "$@" --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}\t{{.CreatedSince}}' | awk '
+        NR == 1   { print "\033[1;95m" $0 "\033[0m"; next }
+        /<none>/  { print "\033[90m"   $0 "\033[0m"; next }
+                  { print }'
 }
 
 # une couleur par machine, calculee depuis son nom (meme calcul dans profile.ps1)
