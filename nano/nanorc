@@ -1,15 +1,5 @@
-# nano - ce qui m'aurait evite l'erreur "yaml: line 5"
-# (nanorc n'accepte les commentaires qu'en debut de ligne)
-
-# numeros de ligne : l'erreur cite une ligne, je la vois tout de suite
 set linenumbers
-
-# la touche Tab ecrit des espaces (YAML interdit les tabulations), 2 comme mes compose
 set tabstospaces
 set tabsize 2
-
-# Entree garde l'indentation de la ligne d'au-dessus
 set autoindent
-
-# position du curseur toujours affichee en bas
 set constantshow

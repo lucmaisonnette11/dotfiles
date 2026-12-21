@@ -1,4 +1,2 @@
-# Fins de ligne Unix pour tout ce qui tourne sous Linux : un \r dans un script
-# bash donne "$'\r': command not found". Seuls les scripts PowerShell gardent CRLF.
 * text=auto eol=lf
 *.ps1 text eol=crlf

@@ -1,5 +1,4 @@
-# Branche le profil du depot dans $PROFILE. Relancable sans risque.
-# L'ancien profil, s'il existe, est garde dans $PROFILE.bak.
+# branche profile.ps1 dans $PROFILE ; l'ancien profil est garde en .bak
 
 $cible = Join-Path $PSScriptRoot 'profile.ps1'
 
