@@ -29,6 +29,12 @@ function prompt {
     "$e[1m$dir$e[0m$e[90m$branche$e[0m`n$e[${cUser}m$fin$e[0m "
 }
 
+# copie la commande d'installation des dotfiles, a coller dans une VM
+function dotvm {
+    Set-Clipboard 'curl -fsSL https://raw.githubusercontent.com/lucmaisonnette11/dotfiles/main/bootstrap.sh | bash && source ~/.bashrc'
+    "Commande copiee : colle-la dans la session SSH (clic droit), puis Entree."
+}
+
 if (Get-Module PSReadLine) {
     $e = [char]27
     Set-PSReadLineOption -Colors @{
