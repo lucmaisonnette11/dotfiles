@@ -34,14 +34,14 @@ caterham  |  debian 13  |  up 5 days, 3 hours  |  charge 0.04  |  docker 1/1 en 
 Linux, pour l'utilisateur courant (à refaire pour chaque utilisateur, ex. root et user0) :
 
 ```
-git clone <url-du-depot> ~/dotfiles
+git clone https://github.com/lucmaisonnette11/dotfiles.git ~/dotfiles
 bash ~/dotfiles/install.sh
 ```
 
 Windows :
 
 ```
-git clone <url-du-depot> $HOME\Documents\dotfiles
+git clone https://github.com/lucmaisonnette11/dotfiles.git $HOME\Documents\dotfiles
 & $HOME\Documents\dotfiles\windows\install.ps1
 ```
 
