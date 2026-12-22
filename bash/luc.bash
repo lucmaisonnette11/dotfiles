@@ -30,6 +30,7 @@ export MANROFFOPT='-P -c'
 # modules : charges seulement si l'outil est installe
 _dots=$(dirname "${BASH_SOURCE[0]}")
 if type -P docker >/dev/null; then . "$_dots/docker.bash"; fi
+if [[ -n $_bat ]]; then export BAT_CONFIG_PATH="$_dots/../bat/config"; fi
 
 # une couleur par machine, calculee depuis son nom (meme calcul dans profile.ps1)
 _couleur_machine() {

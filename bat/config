@@ -1,0 +1,2 @@
+# .conf range dans un dossier nginx (ou un sous-dossier) = syntaxe nginx
+--map-syntax=**/nginx/**/*.conf:nginx
